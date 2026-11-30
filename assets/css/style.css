@@ -101,6 +101,7 @@ a {
     /* Pattern image */
     background-image: url("../images/hero/bgpattern.png");
     background-repeat: no-repeat;
+    opacity: 1;
     /* background-position: center; */
     /* background-size: 100% 100%; */
 
@@ -128,7 +129,7 @@ a {
 
     width: 100%;
     height: 100%;
-
+left: 0;
     top: -350px;
 }
 
@@ -144,7 +145,7 @@ a {
     width: 100%;
     height: 100%;
 
-    left: -380px;
+    left: -540px;
     top: 100px;
 }
 
