@@ -194,13 +194,14 @@ left: 0;
 
 .brand__logo {
     display: block;
-    width: 106px;
+    width: 110px;
     height: auto;
 }
 
 .nav-link {
     font-size: 16px;
     font-weight: 700;
+     font-family: var(--font-body);
     transition: color 160ms ease;
 }
 
@@ -1104,7 +1105,7 @@ left: 0;
 .why-us-title {
     margin: 0;
     color: #101116;
-    font-size: clamp(30px, 3.3vw, 42px);
+    font-size: clamp(30px, 3.3vw, 34px);
     font-weight: 800;
     letter-spacing: -0.035em;
     line-height: 1.05;
@@ -1212,7 +1213,7 @@ left: 0;
 
 .why-us-phone {
     display: block;
-    width: clamp(230px, 28vw, 340px);
+    width: clamp(230px, 28vw, 380px);
     max-width: 100%;
     height: auto;
     object-fit: contain;
@@ -1225,48 +1226,48 @@ left: 0;
     min-width: 75px;
     flex-direction: column;
     gap: 4px;
-    padding: 10px 12px;
+    padding: 14px 16px;
     border-radius: 13px;
     background: rgba(255, 255, 255, 0.96);
     box-shadow: 0 8px 22px rgba(101, 83, 169, 0.13);
 }
 
 .why-us-stat strong {
-    background: linear-gradient(110deg, #e83a9a, #7367e8);
+    background: linear-gradient(158.83deg, #E24A99 12.26%, #897BBD 47.12%, #2AAEE4 83.99%);
     background-clip: text;
     color: transparent;
-    font-family: var(--font-display);
-    font-size: 20px;
+    font-family: var(--font-body);
+        font-size: 30px;
     font-weight: 800;
-    line-height: 1;
+    line-height: 36px;
 }
 
 .why-us-stat span {
     color: #353640;
-    font-size: 8px;
-    line-height: 1.2;
+    font-size: 12px;
+    line-height: 16px;
 }
 
 .why-us-stat--experience {
-    top: 10%;
-    left: 4%;
+       top: 0%;
+    left: 12%;
     --float-delay: 0s;
 }
 
 .why-us-stat--clients {
     top: 16%;
-    right: 3%;
+    right: 14%;
     --float-delay: 0.35s;
 }
 
 .why-us-stat--projects {
     bottom: 11%;
-    left: 3%;
+    left: 12%;
     --float-delay: 0.7s;
 }
 
 .why-us-stat--locations {
-    right: 4%;
+    right: 14%;
     bottom: 5%;
     --float-delay: 1.05s;
 }
@@ -1326,7 +1327,7 @@ left: 0;
 
 .contact-title {
     margin: 0;
-    font-size: clamp(30px, 3.3vw, 42px);
+    font-size: clamp(30px, 3.3vw, 34px);
     font-weight: 800;
     letter-spacing: -0.035em;
     line-height: 1.05;
@@ -1949,6 +1950,25 @@ left: 0;
         right: 0;
         bottom: 4%;
     }
+
+    .why-us-stat {   
+    min-width: 60px;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;   
+}
+
+    .why-us-stat strong {  
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 30px;
+}
+
+
+.why-us-stat span {
+    font-size: 9px;
+    line-height: 12px;
+}
 
     .contact-section {
         padding: 52px 20px;
