@@ -1,8 +1,18 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+    const thankYouDestinations = {
+        portfolio: "https://www.gtftechnologies.com/work/portfolio/creatives",
+        "strategic-brand-communication": "https://www.gtftechnologies.com/services/brand-strategy",
+        "marketing-collaterals": "https://www.gtftechnologies.com/services/social-media-amplification",
+        "websites-designing": "https://www.gtftechnologies.com/services/website-creative",
+        "ai-content-creation-marketing": "https://www.gtftechnologies.com/services/ai-innovation",
+    };
+    const getThankYouDestination = (source) =>
+        Object.prototype.hasOwnProperty.call(thankYouDestinations, source)
+            ? thankYouDestinations[source]
+            : "";
     const contactModal = document.querySelector(".contact-modal");
     const contactModalClose = contactModal?.querySelector(".contact-modal__close");
-    let contactSource = "contact";
 
     document.querySelectorAll('a[href="#contact"], a[href="#contact-form"]').forEach((link) => {
         link.addEventListener("click", (event) => {
@@ -11,7 +21,13 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             event.preventDefault();
-            contactSource = link.dataset.contactSource === "portfolio" ? "portfolio" : "contact";
+            const modalForm = contactModal.querySelector(".contact-form");
+            const source = link.dataset.contactSource;
+            if (getThankYouDestination(source)) {
+                modalForm.dataset.contactSource = source;
+            } else {
+                delete modalForm.dataset.contactSource;
+            }
             contactModal.showModal();
             contactModal.querySelector("input")?.focus();
         });
@@ -20,7 +36,10 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".contact-form").forEach((form) => {
         form.addEventListener("submit", () => {
             const thankYouUrl = new URL("thank-you.html", window.location.href);
-            thankYouUrl.searchParams.set("source", contactSource);
+            const source = form.dataset.contactSource;
+            if (getThankYouDestination(source)) {
+                thankYouUrl.searchParams.set("source", source);
+            }
             window.location.href = thankYouUrl.href;
         });
     });
@@ -47,27 +66,32 @@ document.addEventListener("DOMContentLoaded", () => {
     const countdown = document.querySelector("[data-thank-you-countdown]");
     if (countdown) {
         const source = new URLSearchParams(window.location.search).get("source");
-        const destination = source === "portfolio"
-            ? "https://www.gtftechnologies.com/work/portfolio/websites_landing_pages"
-            : "https://www.gtftechnologies.com";
+        const destination = getThankYouDestination(source);
         const continueLink = document.querySelector("[data-thank-you-destination]");
 
-        if (continueLink instanceof HTMLAnchorElement) {
+        if (destination && continueLink instanceof HTMLAnchorElement) {
             continueLink.href = destination;
         }
 
-        let seconds = 5;
-        countdown.textContent = String(seconds);
+        const redirectMessage = countdown.closest(".thank-you-redirect");
+        if (destination) {
+            if (redirectMessage) {
+                redirectMessage.hidden = false;
+            }
 
-        const countdownTimer = window.setInterval(() => {
-            seconds -= 1;
+            let seconds = 5;
             countdown.textContent = String(seconds);
 
-            if (seconds === 0) {
-                window.clearInterval(countdownTimer);
-                window.location.href = destination;
-            }
-        }, 1000);
+            const countdownTimer = window.setInterval(() => {
+                seconds -= 1;
+                countdown.textContent = String(seconds);
+
+                if (seconds === 0) {
+                    window.clearInterval(countdownTimer);
+                    window.location.href = destination;
+                }
+            }, 1000);
+        }
     }
 
     const cards = document.querySelectorAll(
