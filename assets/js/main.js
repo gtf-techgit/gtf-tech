@@ -1,5 +1,16 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+    window.itiInstances = {};
+    if (window.intlTelInput) {
+        document.querySelectorAll(".contact-form input[type='tel']").forEach((input) => {
+            window.itiInstances[input.id] = window.intlTelInput(input, {
+                initialCountry: "in",
+                separateDialCode: true,
+                utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
+            });
+        });
+    }
+
     const thankYouDestinations = {
         portfolio: "https://www.gtftechnologies.com/work/portfolio/creatives",
         "strategic-brand-communication": "https://www.gtftechnologies.com/services/brand-strategy",
@@ -29,18 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 delete modalForm.dataset.contactSource;
             }
             contactModal.showModal();
-            contactModal.querySelector("input")?.focus();
-        });
-    });
-
-    document.querySelectorAll(".contact-form").forEach((form) => {
-        form.addEventListener("submit", () => {
-            const thankYouUrl = new URL("thank-you.html", window.location.href);
-            const source = form.dataset.contactSource;
-            if (getThankYouDestination(source)) {
-                thankYouUrl.searchParams.set("source", source);
-            }
-            window.location.href = thankYouUrl.href;
+            contactModal.querySelector('input:not([type="hidden"])')?.focus();
         });
     });
 

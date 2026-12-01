@@ -11,6 +11,8 @@
     <link rel="preload" href="assets/images/hero/laptopframe.png" as="image">
     <link rel="stylesheet" href="assets/css/tailwind.generated.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css">
 </head>
 
 <body class="font-body antialiased">
@@ -50,7 +52,8 @@
                         <a class="nav-link nav-link--active" href="#work">Work</a>
                         <a class="nav-link" href="#clients">Clients</a>
                         <a class="nav-link" href="#about">About</a>
-                        <a class="button button--nav" href="#contact-form" data-contact-source="contact">Get in touch</a>
+                        <a class="button button--nav" href="#contact-form" data-contact-source="contact">Get in
+                            touch</a>
                     </nav>
                 </details>
             </header>
@@ -118,7 +121,8 @@
                                 <p class="project-card__description">A distinctive identity and digital showcase for a
                                     landmark real estate destination.</p>
                             </div>
-                            <a class="project-card__action" href="#contact-form" data-contact-source="strategic-brand-communication" target="_blank" rel="noopener">
+                            <a class="project-card__action" href="#contact-form"
+                                data-contact-source="strategic-brand-communication" target="_blank" rel="noopener">
                                 View Project
                             </a>
                         </div>
@@ -136,7 +140,8 @@
                                 developer.</p>
                             <div class="project-card__footer">
                                 <span class="project-card__services">Branding · Campaign</span>
-                                <a class="project-card__action" href="#contact-form" data-contact-source="marketing-collaterals" target="_blank" rel="noopener">
+                                <a class="project-card__action" href="#contact-form"
+                                    data-contact-source="marketing-collaterals" target="_blank" rel="noopener">
                                     View Project
                                 </a>
                             </div>
@@ -155,7 +160,8 @@
                                 development to life.</p>
                             <div class="project-card__footer">
                                 <span class="project-card__services">Website · Motion</span>
-                                <a class="project-card__action" href="#contact-form" data-contact-source="websites-designing" target="_blank" rel="noopener">
+                                <a class="project-card__action" href="#contact-form"
+                                    data-contact-source="websites-designing" target="_blank" rel="noopener">
                                     View Project
                                 </a>
                             </div>
@@ -174,7 +180,8 @@
                                 <p class="project-card__description">A confident brand story for a trusted name in real
                                     estate.</p>
                             </div>
-                            <a class="project-card__action" href="#contact-form" data-contact-source="ai-content-creation-marketing" target="_blank" rel="noopener">
+                            <a class="project-card__action" href="#contact-form"
+                                data-contact-source="ai-content-creation-marketing" target="_blank" rel="noopener">
                                 View Project
                             </a>
                         </div>
@@ -189,6 +196,14 @@
 
         <!-- Clients -->
         <section id="clients" class="clients-section" aria-labelledby="clients-title">
+             <!-- Background Layers -->
+            <div class="client__background" aria-hidden="true">
+                <!-- <div class="hero__pattern"></div> -->
+
+                <div class="client__patch client__patch--pink"></div>
+                <div class="client__patch client__patch--yellow"></div>
+            </div>
+
             <div class="">
                 <header class="clients-heading">
                     <h2 id="clients-title" class="clients-title font-display">Our Work, Their Success</h2>
@@ -545,43 +560,53 @@
                     </p>
                 </div>
 
-                <form id="contact-form" class="contact-form" action="mailto:hello@gtftechnologies.com" method="post"
-                    target="_blank" enctype="text/plain">
+                <form id="contact-form" class="contact-form">
+                    <input type="hidden" id="contact-country-code" class="countryCode" name="country_code"
+                        value="+91">
                     <div class="contact-form__heading">
                         <h3>Request a Callback</h3>
                         <p>Fill in your requirements. GTF’s representative will get iin touch with you at the earliest.
                         </p>
                     </div>
 
-                    <label class="visually-hidden" for="contact-name">Full name</label>
-                    <input id="contact-name" name="Name" type="text" placeholder="Full Name*" autocomplete="name"
-                        required>
-
-                    <div class="contact-form__row">
-                        <label class="visually-hidden" for="contact-phone">Contact number</label>
-                        <input id="contact-phone" name="Phone" type="tel" placeholder="Contact Number*"
-                            autocomplete="tel" required>
-                        <label class="visually-hidden" for="contact-email">Company email address</label>
-                        <input id="contact-email" name="Email" type="email" placeholder="Company Email Address"
-                            autocomplete="email" required>
+                    <div class="field f2 f2--full">
+                        <label class="visually-hidden" for="contact-name">Full name</label>
+                        <input id="contact-name" name="Name" type="text" placeholder="Full Name*" autocomplete="name"
+                            required>
                     </div>
 
-                    <label class="visually-hidden" for="contact-service">Primary service interest</label>
-                    <select id="contact-service" name="Service" required>
-                        <option value="" selected disabled>Primary Service Interest</option>
-                        <option>Branding Strategy</option>
-                        <option>Social Media Amplification</option>
-                        <option>Website Designing Service</option>
-                        <option>Digital Marketing</option>
-                        <option>AI Content Creation & Marketing</option>
-                        <option>Celebrity/Influencer Marketing</option>
-                        <option>Other</option>
-                    </select>
+                    <div class="contact-form__row">
+                        <div class="field f2">
+                            <label class="visually-hidden" for="contact-phone">Contact number</label>
+                            <input id="contact-phone" class="phone-input" name="Phone" type="tel"
+                                placeholder="Contact Number*" autocomplete="tel" required>
+                        </div>
+                        <div class="field f2">
+                            <label class="visually-hidden" for="contact-email">Company email address</label>
+                            <input id="contact-email" name="Email" type="email" placeholder="Company Email Address"
+                                autocomplete="email" required>
+                        </div>
+                    </div>
 
-                    <label class="visually-hidden" for="contact-details">Project details, location and launch
-                        timeline</label>
-                    <textarea id="contact-details" name="Project details" rows="2"
-                        placeholder="Project details, location &amp; launch timeline..."></textarea>
+                    <div class="field f2 f2--full">
+                        <label class="visually-hidden" for="contact-service">Primary service interest</label>
+                        <select id="contact-service" name="Service" required>
+                            <option value="" selected disabled>Primary Service Interest</option>
+                            <option>Branding Strategy</option>
+                            <option>Social Media Amplification</option>
+                            <option>Website Designing Service</option>
+                            <option>Digital Marketing</option>
+                            <option>AI Content Creation & Marketing</option>
+                            <option>Celebrity/Influencer Marketing</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field f2 f2--full">
+                        <label class="visually-hidden" for="contact-details">Project details, location and launch timeline</label>
+                        <textarea id="contact-details" name="Project details" rows="2"
+                            placeholder="Project details, location &amp; launch timeline..."></textarea>
+                    </div>
 
                     <label class="contact-form__subscribe">
                         <input type="checkbox" name="Subscribe" value="Yes">
@@ -597,43 +622,53 @@
         <dialog class="contact-modal" aria-labelledby="contact-modal-title">
             <div class="contact-modal__content">
                 <button class="contact-modal__close" type="button" aria-label="Close contact form">&times;</button>
-                <form id="modal-contact-form" class="contact-form" action="mailto:contact@gtftechnologies.com"
-                    method="post" target="_blank" enctype="text/plain">
+                <form id="modal-contact-form" class="contact-form">
+                    <input type="hidden" id="modal-contact-country-code" class="countryCode" name="country_code"
+                        value="+91">
                     <div class="contact-form__heading">
                         <h3 id="contact-modal-title">Request a Callback</h3>
                         <p>Fill in your requirements. GTF’s representative will get iin touch with you at the earliest.
                         </p>
                     </div>
 
-                    <label class="visually-hidden" for="modal-contact-name">Full name</label>
-                    <input id="modal-contact-name" name="Name" type="text" placeholder="Full Name*" autocomplete="name"
-                        required>
-
-                    <div class="contact-form__row">
-                        <label class="visually-hidden" for="modal-contact-phone">Contact number</label>
-                        <input id="modal-contact-phone" name="Phone" type="tel" placeholder="Contact Number*"
-                            autocomplete="tel" required>
-                        <label class="visually-hidden" for="modal-contact-email">Company email address</label>
-                        <input id="modal-contact-email" name="Email" type="email" placeholder="Company Email Address"
-                            autocomplete="email" required>
+                    <div class="field f2 f2--full">
+                        <label class="visually-hidden" for="modal-contact-name">Full name</label>
+                        <input id="modal-contact-name" name="Name" type="text" placeholder="Full Name*" autocomplete="name"
+                            required>
                     </div>
 
-                    <label class="visually-hidden" for="modal-contact-service">Primary service interest</label>
-                    <select id="modal-contact-service" name="Service" required>
-                        <option value="" selected disabled>Primary Service Interest</option>
-                        <option>Branding Strategy</option>
-                        <option>Social Media Amplification</option>
-                        <option>Website Designing Service</option>
-                        <option>Digital Marketing</option>
-                        <option>AI Content Creation & Marketing</option>
-                        <option>Celebrity/Influencer Marketing</option>
-                        <option>Other</option>
-                    </select>
+                    <div class="contact-form__row">
+                        <div class="field f2">
+                            <label class="visually-hidden" for="modal-contact-phone">Contact number</label>
+                            <input id="modal-contact-phone" class="phone-input" name="Phone" type="tel"
+                                placeholder="Contact Number*" autocomplete="tel" required>
+                        </div>
+                        <div class="field f2">
+                            <label class="visually-hidden" for="modal-contact-email">Company email address</label>
+                            <input id="modal-contact-email" name="Email" type="email" placeholder="Company Email Address"
+                                autocomplete="email" required>
+                        </div>
+                    </div>
 
-                    <label class="visually-hidden" for="modal-contact-details">Project details, location and launch
-                        timeline</label>
-                    <textarea id="modal-contact-details" name="Project details" rows="2"
-                        placeholder="Project details, location &amp; launch timeline..."></textarea>
+                    <div class="field f2 f2--full">
+                        <label class="visually-hidden" for="modal-contact-service">Primary service interest</label>
+                        <select id="modal-contact-service" name="Service" required>
+                            <option value="" selected disabled>Primary Service Interest</option>
+                            <option>Branding Strategy</option>
+                            <option>Social Media Amplification</option>
+                            <option>Website Designing Service</option>
+                            <option>Digital Marketing</option>
+                            <option>AI Content Creation & Marketing</option>
+                            <option>Celebrity/Influencer Marketing</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field f2 f2--full">
+                        <label class="visually-hidden" for="modal-contact-details">Project details, location and launch timeline</label>
+                        <textarea id="modal-contact-details" name="Project details" rows="2"
+                            placeholder="Project details, location &amp; launch timeline..."></textarea>
+                    </div>
 
                     <label class="contact-form__subscribe">
                         <input type="checkbox" name="Subscribe" value="Yes">
@@ -744,12 +779,12 @@
                         <strong>Hyderabad</strong>
                         <small>Telangana</small>
                     </span>
-                   
+
                 </div>
-                 <div class="footer-office__details">
-                        <p>5th Floor, Plot No. B-5, Sector 3, Hyderabad, Uttar Pradesh 201301</p>
-                        <a href="tel:+919953917978">+91 9953 917978</a>
-                    </div>
+                <div class="footer-office__details">
+                    <p>5th Floor, Plot No. B-5, Sector 3, Hyderabad, Uttar Pradesh 201301</p>
+                    <a href="tel:+919953917978">+91 9953 917978</a>
+                </div>
 
             </div>
 
@@ -765,7 +800,113 @@
         </div>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
     <script src="assets/js/main.js" defer></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script defer type="text/javascript" language="javascript">
+        var versionUpdate = new Date().getTime();
+        var queryFormScript = document.createElement("script");
+        queryFormScript.type = "text/javascript";
+        queryFormScript.src =
+            "https://api2.gtftech.com/scripts/queryform.min.ssl.js?v=" +
+            versionUpdate;
+        document.body.appendChild(queryFormScript);
+    </script>
+    <script>
+        var AgentInfo = {
+            vAgentID: "4587",
+            vProject: "GTF Tech",
+            vURL: window.location.origin + window.location.pathname,
+            thankspageurl: new URL("thank-you.html", window.location.href).href,
+        };
+
+        $(document).ready(function () {
+            function submitLead(formId, controls, fallbackMessage) {
+                var form = document.getElementById(formId);
+                $(form).on("submit", function (event) {
+                    event.preventDefault();
+
+                    var message = document.getElementById(controls.message);
+                    var messageValue = message.value.trim();
+                    var previousContext = message.dataset.apiContext || "";
+                    if (previousContext && messageValue.endsWith(previousContext)) {
+                        messageValue = messageValue
+                            .slice(0, -previousContext.length)
+                            .replace(/\s*\|\s*$/, "")
+                            .trim();
+                    }
+
+                    var context = [];
+                    var service = document.getElementById(controls.service).value.trim();
+                    if (service) context.push("Service: " + service);
+                    var consent = form.querySelector('input[name="Subscribe"]');
+                    if (consent && consent.checked) context.push("Subscribe: Yes");
+
+                    if (context.length) {
+                        messageValue = [messageValue].concat(context).filter(Boolean).join(" | ");
+                    } else if (!messageValue) {
+                        messageValue = fallbackMessage;
+                    }
+                    message.value = messageValue;
+                    message.dataset.apiContext = context.join(" | ");
+
+                    var countryCode = document.getElementById(controls.countryCode);
+                    countryCode.value = "+91";
+                    var phoneInput = window.itiInstances && window.itiInstances[controls.phone];
+                    if (phoneInput) {
+                        var dialCode = phoneInput.getSelectedCountryData().dialCode;
+                        if (dialCode) countryCode.value = "+" + dialCode;
+                    }
+
+                    if (typeof SubmitQueryData !== "function") {
+                        console.error("The lead submission API is unavailable.");
+                        window.alert("The form is temporarily unavailable. Please try again later.");
+                        return;
+                    }
+
+                    var formInfo = {
+                        SenderControlID: controls.name,
+                        SenderControlMobileID: controls.phone,
+                        SenderControlEmailID: controls.email,
+                        SenderControlMsgID: controls.message,
+                        SenderControlCountryCodeID: controls.countryCode,
+                    };
+                    var thankYouUrl = new URL(AgentInfo.thankspageurl);
+                    var source = form.dataset.contactSource;
+                    if (source) thankYouUrl.searchParams.set("source", source);
+                    var formAgentInfo = Object.assign({}, AgentInfo, {
+                        thankspageurl: thankYouUrl.href,
+                    });
+                    SubmitQueryData(formAgentInfo, formInfo);
+                });
+            }
+
+            submitLead(
+                "contact-form",
+                {
+                    name: "contact-name",
+                    phone: "contact-phone",
+                    email: "contact-email",
+                    message: "contact-details",
+                    service: "contact-service",
+                    countryCode: "contact-country-code",
+                },
+                "Request for Quote",
+            );
+            submitLead(
+                "modal-contact-form",
+                {
+                    name: "modal-contact-name",
+                    phone: "modal-contact-phone",
+                    email: "modal-contact-email",
+                    message: "modal-contact-details",
+                    service: "modal-contact-service",
+                    countryCode: "modal-contact-country-code",
+                },
+                "Website inquiry",
+            );
+        });
+    </script>
 </body>
 
 </html>

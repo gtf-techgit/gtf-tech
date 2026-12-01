@@ -702,6 +702,57 @@ left: 0;
     font-size: 14px;
 }
 
+.client__background {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.client__patch {
+    position: absolute;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    pointer-events: none;
+}
+
+.client__patch--pink {
+    top: 23%;
+    left: -34%;
+    width: min(74vw, 960px);
+    height: min(48vw, 620px);
+    opacity: 0.5;
+    background-image: radial-gradient(
+        ellipse at center,
+        rgba(232, 58, 154, 0.48) 0%,
+        rgba(232, 58, 154, 0.3) 38%,
+        rgba(255, 218, 237, 0.14) 62%,
+        transparent 28%
+    );
+}
+
+.client__patch--yellow {
+    top: 31%;
+    right: -14%;
+    width: min(48vw, 620px);
+    height: min(60vw, 760px);
+    opacity: 0.5;
+    background-image: radial-gradient(
+        ellipse at center,
+        rgba(255, 233, 56, 0.46) 0%,
+        rgba(255, 233, 56, 0.28) 40%,
+        rgba(255, 246, 164, 0.12) 64%,
+        transparent 28%
+    );
+}
+
+.clients-section > :not(.client__background) {
+    position: relative;
+    z-index: 1;
+}
+
 .clients-section::before,
 .clients-section::after {
     position: absolute;
@@ -1019,6 +1070,19 @@ left: 0;
         font-size: 12px;
     }
 
+    .client__patch--pink {
+        top: 23%;
+        left: -92%;
+        width: 150vw;
+        height: 84vw;
+    }
+
+    .client__patch--yellow {
+        top: 31%;
+        right: -18%;
+        width: 82vw;
+        height: 128vw;
+    }
 
     .clients-heading {
         margin-bottom: 22px;
@@ -1483,7 +1547,7 @@ left: 0;
     border: 0;
 }
 
-.contact-form input:not([type="checkbox"]),
+.contact-form input:not([type="checkbox"]):not([type="hidden"]),
 .contact-form select,
 .contact-form textarea {
     display: block;
@@ -1526,10 +1590,14 @@ left: 0;
     resize: vertical;
 }
 
-.contact-form input:not([type="checkbox"]):focus,
+.contact-form input:not([type="checkbox"]):not([type="hidden"]):focus,
 .contact-form select:focus,
 .contact-form textarea:focus {
     border-bottom-color: #e83a9a;
+}
+
+.contact-form .iti {
+    width: 100%;
 }
 
 .contact-form__row {
