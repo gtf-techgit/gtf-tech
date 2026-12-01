@@ -1,11 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#090b0d">
+    <title>Thank you | GTF Technologies</title>
+    <link rel="stylesheet" href="assets/css/tailwind.generated.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-    
+
+<body class="thank-you-body">
+    <main class="thank-you-page">
+        <section class="thank-you-card" aria-labelledby="thank-you-title">
+            <a class="thank-you-logo" href="https://www.gtftechnologies.com" aria-label="GTF Technologies home">
+                <img src="assets/images/common/logo.png" alt="GTF Technologies">
+            </a>
+
+            <div class="thank-you-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <path d="m8 16.5 5.2 5.2L24.5 10" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+
+            <p class="thank-you-eyebrow">Message prepared</p>
+            <h1 id="thank-you-title" class="thank-you-title">Thank you!</h1>
+            <p class="thank-you-copy">
+                Your email app may open with your inquiry details. Send that message to complete your request.
+            </p>
+            <p class="thank-you-redirect">
+                Redirecting in <span data-thank-you-countdown aria-live="polite">5</span> seconds.
+            </p>
+            <a class="thank-you-link" data-thank-you-destination href="https://www.gtftechnologies.com">
+                Continue to GTF Technologies
+                <span aria-hidden="true">→</span>
+            </a>
+        </section>
+    </main>
+    <script src="assets/js/main.js" defer></script>
 </body>
+
 </html>

@@ -1858,6 +1858,119 @@ left: 0;
     color: #e83a9a;
 }
 
+.thank-you-body {
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    place-items: center;
+    padding: 24px;
+    background:
+        radial-gradient(ellipse at 50% 12%, rgba(27, 168, 213, 0.18), transparent 50%),
+        #090b0d;
+}
+
+.thank-you-page {
+    display: grid;
+    width: 100%;
+    min-height: calc(100vh - 48px);
+    min-height: calc(100svh - 48px);
+    place-items: center;
+}
+
+.thank-you-card {
+    width: min(100%, 520px);
+    padding: clamp(28px, 7vw, 52px);
+    border: 1px solid rgba(211, 226, 232, 0.2);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+    text-align: center;
+}
+
+.thank-you-logo {
+    display: inline-flex;
+    margin-bottom: 30px;
+}
+
+.thank-you-logo img {
+    display: block;
+    width: 150px;
+    height: auto;
+}
+
+.thank-you-icon {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    place-items: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: rgba(27, 168, 213, 0.12);
+    color: #1199c4;
+}
+
+.thank-you-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.thank-you-eyebrow {
+    margin: 0 0 8px;
+    color: #c42a7c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.thank-you-title {
+    margin: 0;
+    color: #111418;
+    font-family: var(--font-display);
+    font-size: clamp(36px, 9vw, 52px);
+    line-height: 1;
+}
+
+.thank-you-copy {
+    max-width: 370px;
+    margin: 18px auto 0;
+    color: #5e6469;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.thank-you-redirect {
+    margin: 22px 0 0;
+    color: #737b80;
+    font-size: 12px;
+}
+
+.thank-you-redirect span {
+    color: #111418;
+    font-weight: 800;
+}
+
+.thank-you-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: #090b0d;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.thank-you-link:hover {
+    transform: translateY(-1px);
+    background: #232a30;
+}
+
 @media (max-width: 800px) {
     .why-us-section {
         padding-block: 58px;
@@ -1979,6 +2092,10 @@ left: 0;
 .why-us-stat span {
     font-size: 9px;
     line-height: 12px;
+}
+
+.thank-you-card {
+    padding: 30px 22px;
 }
 
     .contact-section {
