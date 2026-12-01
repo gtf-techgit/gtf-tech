@@ -71,7 +71,7 @@ a {
 .hero {
     position: relative;
     isolation: isolate;
-    background: #fff;
+    background: #ffff;
     overflow: hidden;
 }
 
@@ -100,10 +100,9 @@ a {
 
     /* Pattern image */
     background-image: url("../images/hero/bgpattern.png");
-    background-repeat: no-repeat;
-    opacity: 1;
-    /* background-position: center; */
-    /* background-size: 100% 100%; */
+    background-repeat: repeat;
+    background-position: center;
+    background-size: 50% auto;
 
     /* Clip pattern inside color patch */
     -webkit-mask-repeat: no-repeat;
@@ -114,8 +113,7 @@ a {
     mask-position: center;
     mask-size: contain;
 
-    /* Keep pattern clearly visible */
-    opacity: 1;
+    /* Preserve the pattern asset's subtle transparency. */
     mix-blend-mode: normal;
     filter: none;
 
