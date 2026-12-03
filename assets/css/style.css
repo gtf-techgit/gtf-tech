@@ -676,8 +676,18 @@ left: 0;
     .project-card__action {
         min-height: 28px;
         padding: 0 10px;
-        font-size: 8px;
+        font-size: 12px;
     }
+
+    .project-card__title {  
+    font-size: 20px;
+    line-height: 32px;
+    margin-bottom: 6px;
+}
+.project-card__description {  
+    font-size: 14px;
+    line-height: 20px;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1122,7 +1132,7 @@ left: 0;
     }
 
     .client-card__back .clients-highlight p {
-        font-size: 11px;
+        font-size: 8px;
     }
 }
 
@@ -1155,6 +1165,10 @@ left: 0;
 }
 
 .why-us-eyebrow,
+
+.iti__country{
+    color: #000 !important;
+}
 .contact-eyebrow {
     margin: 0 0 16px;
     color: var(--color-pink);
