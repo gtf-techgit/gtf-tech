@@ -460,7 +460,7 @@ left: 0;
 .project-card__media {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 1.55 / 1;
+    aspect-ratio: 1.55 / 1.2;
     background: #101318;
 }
 
