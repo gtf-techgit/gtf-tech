@@ -598,7 +598,9 @@
                         <div class="field f2">
                             <label class="visually-hidden" for="contact-phone">Contact number</label>
                             <input id="contact-phone" class="phone-input" name="Phone" type="tel"
-                                placeholder="Contact Number*" autocomplete="tel" required>
+                                placeholder="Contact Number*" autocomplete="tel" inputmode="numeric"
+                                pattern="[0-9]{10}" minlength="10" maxlength="10" title="Enter a 10-digit contact number."
+                                required>
                         </div>
                         <div class="field f2">
                             <label class="visually-hidden" for="contact-email">Company email address</label>
@@ -625,11 +627,11 @@
                         <label class="visually-hidden" for="contact-details">Project details, location and launch
                             timeline</label>
                         <textarea id="contact-details" name="Project details" rows="2"
-                            placeholder="Project details, location &amp; launch timeline..."></textarea>
+                            placeholder="Project details, location &amp; launch timeline..." required></textarea>
                     </div>
 
                     <label class="contact-form__subscribe">
-                        <input type="checkbox" name="Subscribe" value="Yes">
+                        <input type="checkbox" name="Subscribe" value="Yes" required>
                         <span>I consent to receive communications from GTF's Sales team during standard business
                             hours.</span>
                     </label>
@@ -661,7 +663,9 @@
                         <div class="field f2">
                             <label class="visually-hidden" for="modal-contact-phone">Contact number</label>
                             <input id="modal-contact-phone" class="phone-input" name="Phone" type="tel"
-                                placeholder="Contact Number*" autocomplete="tel" required>
+                                placeholder="Contact Number*" autocomplete="tel" inputmode="numeric"
+                                pattern="[0-9]{10}" minlength="10" maxlength="10" title="Enter a 10-digit contact number."
+                                required>
                         </div>
                         <div class="field f2">
                             <label class="visually-hidden" for="modal-contact-email">Company email address</label>
@@ -688,11 +692,11 @@
                         <label class="visually-hidden" for="modal-contact-details">Project details, location and launch
                             timeline</label>
                         <textarea id="modal-contact-details" name="Project details" rows="2"
-                            placeholder="Project details, location &amp; launch timeline..."></textarea>
+                            placeholder="Project details, location &amp; launch timeline..." required></textarea>
                     </div>
 
                     <label class="contact-form__subscribe">
-                        <input type="checkbox" name="Subscribe" value="Yes">
+                        <input type="checkbox" name="Subscribe" value="Yes" required>
                         <span>I consent to receive communications from GTF's Sales team during standard business
                             hours.</span>
                     </label>
