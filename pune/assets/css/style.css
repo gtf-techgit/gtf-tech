@@ -2093,6 +2093,10 @@ left: 0;
 }
 
 @media (max-width: 620px) {
+    .contact-form__row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .why-us-section {
         padding: 52px 22px;
     }
