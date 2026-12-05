@@ -2067,6 +2067,9 @@ left: 0;
         flex-direction: column;
         align-items: flex-start;
     }
+    .why-us-badges {   
+    gap: 5px;
+}
 
     .contact-section {
         padding-block: 58px;
